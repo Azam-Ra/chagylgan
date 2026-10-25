@@ -1,7 +1,7 @@
 #pragma once
 
-#include <memory>
 #include <expected>
+#include <memory>
 
 #include <llvm/IR/BasicBlock.h>
 #include <llvm/IR/Function.h>
@@ -20,8 +20,13 @@ public:
 
   void generate(const Statement &statement) {
     create_main();
+
     generate_statement(statement);
+
+    builder_.CreateRet(builder_.getInt32(0));
   }
+
+  void print_IR() { module_->print(llvm::outs(), nullptr); }
 
 private:
   llvm::LLVMContext context_;
@@ -40,6 +45,9 @@ private:
 
     builder_.SetInsertPoint(entry);
   }
+
+  std::expected<llvm::Value *, Diagnostic>
+  generate_expression(const Expr &expression);
 
   std::expected<void, Diagnostic>
   generate_statement(const Statement &statement);

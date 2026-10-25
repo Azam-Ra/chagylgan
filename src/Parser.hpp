@@ -19,6 +19,7 @@ public:
     if (current_.kind == TokenKind::Chygar) {
       return parse_chygar_statement();
     } else {
+      return std::unexpected(Diagnostic());
     }
   }
 
@@ -61,7 +62,7 @@ private:
       dcollector_.record(rparen.error());
     }
 
-    return std::unique_ptr<PrintStatement>(
-        std::unique_ptr<StringExpr>(current_.value));
+    return std::make_unique<PrintStatement>(
+        std::make_unique<StringExpr>(current_.value));
   }
 };
