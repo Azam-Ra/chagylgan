@@ -27,8 +27,8 @@ CodeGenerator::generate_statement(const Statement &statement) {
   std::expected<llvm::Value *, Diagnostic> value =
       generate_expression(*print_statement->expression_);
   if (!value) {
-      // TODO: implement error propagation
-      return std::unexpected(Diagnostic());
+    // TODO: implement error propagation
+    return std::unexpected(Diagnostic());
   }
 
   llvm::FunctionType *puts_type = llvm::FunctionType::get(

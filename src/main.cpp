@@ -1,22 +1,28 @@
 #include <string>
+#include <iostream>
 
 #include "CodeGenerator.hpp"
 #include "Lexer.hpp"
 #include "Parser.hpp"
 
 int main(int argc, char *argv[]) {
-  DiagnosticCollector dc;
+  DiagnosticCollector dcollector;
 
   std::string source = "чыгар(\"Салам, дүйнө!\")";
 
   Lexer lexer(source);
 
-  Parser parser(std::move(lexer), dc);
+  Parser parser(std::move(lexer), dcollector);
 
   std::expected<std::unique_ptr<Statement>, Diagnostic> ast =
       parser.parse_statement();
   if (!ast) {
-      dc.record(ast.error());
+      dcollector.record(ast.error());
+  }
+
+  if (dcollector.has_errors()) {
+    dcollector.print_all(std::cerr);
+    return EXIT_FAILURE;
   }
 
   CodeGenerator generator;

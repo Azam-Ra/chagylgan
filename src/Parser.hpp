@@ -17,6 +17,7 @@ public:
 
   std::expected<std::unique_ptr<Statement>, Diagnostic> parse_statement() {
     if (current_.kind == TokenKind::Chygar) {
+      advance();
       return parse_chygar_statement();
     } else {
       return std::unexpected(Diagnostic());
