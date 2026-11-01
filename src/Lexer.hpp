@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cctype>
 #include <expected>
 #include <string>
 
@@ -12,7 +13,12 @@ class Lexer {
 public:
   explicit Lexer(std::string text) : text_(std::move(text)) {}
 
+  // TODO: revive when introducing line breaks in formal language definition
   std::expected<Token, Diagnostic> next_token() {
+    while (pos_ < text_.size() &&
+            std::isspace(static_cast<unsigned char>(text_[pos_]))) {
+      ++pos_;
+    }
     if (pos_ >= text_.size())
       return Token(TokenKind::End, "");
 
@@ -75,7 +81,7 @@ private:
                 text_.cbegin()); // restore 1st char processed by advance()
     size_t start_pos = static_cast<std::size_t>(cursor - text_.cbegin());
 
-    while (is_kyrgyz_char(peek()) && !at_end()) {
+    while (!at_end() && is_kyrgyz_char(peek())) {
       advance();
     }
     return verified_keyword_token(text_.substr(start_pos, pos_ - start_pos),
