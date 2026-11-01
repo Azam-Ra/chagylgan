@@ -29,7 +29,7 @@ Establish the current baseline before attributing these failures to a new change
 ## Component relationships
 
 - `src/Token.hpp` defines the shared token representation: `TokenKind` and a `Token` carrying a kind and string value. The kinds currently cover invalid input, end of input, strings, parentheses, and `Chygar`.
-- `src/Lexer.hpp` includes `Token.hpp` and holds the source string and cursor. Lexer methods are defined inside the class in the header; there is no separate lexer translation unit. `nextToken()` is the boundary consumed by the demo, but its implementation is unfinished.
+- `src/Lexer.hpp` includes `Token.hpp` and holds the source string and cursor. Lexer methods are defined inside the class in the header; there is no separate lexer translation unit. `next_token()` is the boundary consumed by the demo, but its implementation is unfinished.
 - `src/main.cpp` constructs a lexer for the hard-coded string `чыгар("Салам!")`, repeatedly requests tokens, attempts to print their numeric kind and value, and stops at `TokenKind::End`. This is a token-dump demo, not execution of Suu's print statement. Its command-line arguments are unused, so passing a `.suu` filename does not read that file.
 - `docs/suu/README.md` contains the alphabet, reserved words, and proposed language examples. Consult it when changing lexical rules; the root `README.md` contains only the project title.
 - `test/lang/01.suu` contains `чыгар("Салам, дүйнө!")`, a different string from the hard-coded demo.

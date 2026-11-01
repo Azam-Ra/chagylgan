@@ -12,7 +12,7 @@ class Lexer {
 public:
   explicit Lexer(std::string text) : text_(std::move(text)) {}
 
-  std::expected<Token, Diagnostic> nextToken() {
+  std::expected<Token, Diagnostic> next_token() {
     if (pos_ >= text_.size())
       return Token(TokenKind::End, "");
 

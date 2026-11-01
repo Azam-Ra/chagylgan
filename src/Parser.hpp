@@ -30,7 +30,7 @@ private:
   DiagnosticCollector &dcollector_;
 
   void advance() {
-    std::expected<Token, Diagnostic> new_token = lexer_.nextToken();
+    std::expected<Token, Diagnostic> new_token = lexer_.next_token();
     if (!new_token) {
       dcollector_.record(new_token.error());
       advance();
@@ -50,20 +50,27 @@ private:
   }
 
   std::unique_ptr<Statement> parse_chygar_statement() {
-    auto lparen = consume_expected(TokenKind::LeftParen);
+    std::expected<void, Diagnostic> lparen =
+        consume_expected(TokenKind::LeftParen);
     if (!lparen) {
       dcollector_.record(lparen.error());
     }
-    auto tamsab = consume_expected(TokenKind::String);
-    if (!tamsab) {
-      dcollector_.record(tamsab.error());
+
+    // TODO: we don't know whether a string is provided in valid form
+    // yes, it is handled by dcollector, but it is not quite intuitive
+    std::unique_ptr<Statement> str_expr = std::make_unique<PrintStatement>(
+        std::make_unique<StringExpr>(current_.value));
+    std::expected<void, Diagnostic> str = consume_expected(TokenKind::String);
+    if (!str) {
+      dcollector_.record(str.error());
     }
-    auto rparen = consume_expected(TokenKind::RightParen);
+
+    std::expected<void, Diagnostic> rparen =
+        consume_expected(TokenKind::RightParen);
     if (!rparen) {
       dcollector_.record(rparen.error());
     }
 
-    return std::make_unique<PrintStatement>(
-        std::make_unique<StringExpr>(current_.value));
+    return str_expr;
   }
 };
