@@ -1,7 +1,7 @@
 [project]
 name = "chagylgan-tests"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "lit>=18,<22",
 ]
