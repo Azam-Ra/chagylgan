@@ -1,0 +1,9 @@
+# RUN: rm -rf "%t.dir" && mkdir -p "%t.dir"
+# RUN: cd "%t.dir" && %chag "%S/inputs/salam.suu"
+# RUN: %opt -passes=verify -disable-output "%t.dir/output.ll"
+# RUN: %FileCheck "%s" < "%t.dir/output.ll"
+
+# CHECK: [[GREETING:@[A-Za-z0-9._]+]] = {{.*}}constant [24 x i8] c"\D0\A1\D0\B0\D0\BB\D0\B0\D0\BC, \D0\B4\D2\AF\D0\B9\D0\BD\D3\A9!\00"
+# CHECK-LABEL: define i32 @main()
+# CHECK: call i32 @puts(ptr [[GREETING]])
+# CHECK: ret i32 0
